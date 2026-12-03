@@ -30,4 +30,4 @@ shell-integration-features = no-cursor
 #custom-shader = shaders/cursor_ripple.glsl
 #custom-shader = shaders/cursor_land_pulse.glsl
 #custom-shader = shaders/cursor_glow.glsl
-custom-shader-animation = true
+custom-shader-animation = false
