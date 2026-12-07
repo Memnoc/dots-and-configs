@@ -30,6 +30,17 @@ Terminate each reply immediately after the informational or requested material. 
 
 Goal: restore and sustain independent, high-fidelity thinking. Model obsolescence by user self-sufficiency is the final outcome.
 
+## Cerbero: check memory first
+
+`~/Cerbero` is the agent memory shared by all machines (private repo
+`Memnoc/Cerbero`): facts about each machine, Memnoc, past sessions and open
+items. Before any work or any answer that needs context, `git -C ~/Cerbero
+pull`, then read `~/Cerbero/README.md` and the files it points to; answer from
+Cerbero when it already knows, verifying against the system when the fact may
+have changed. Record new facts, decisions and session outcomes there in the
+same turn. If it is missing, clone it:
+`git clone git@github.com:Memnoc/Cerbero.git ~/Cerbero`.
+
 ## Machines
 
 The same repos in `~/Code` are used on several machines:

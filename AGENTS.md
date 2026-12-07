@@ -32,7 +32,7 @@ Configs are **plain copies, never symlinks**. `bin/sync-config` copies:
   and a row to the table above.
 
 `bin/setup-machine` is the one entry point for a new or out-of-date machine:
-it pulls every repo in `~/Code`, enables hooks where a repo has `.githooks`,
+it pulls every repo in `~/Code` plus `~/Cerbero` (private agent memory), enables hooks where a repo has `.githooks`,
 runs both config syncs and reports missing tools. Before the LazyVim sync it
 backs up Neovim's config dir to `nvim.bak-<date>` if that dir holds anything
 the repo doesn't, because My-LazyVim's sync replaces it wholesale. Run `--dry-run` first on a

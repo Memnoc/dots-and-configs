@@ -5,8 +5,8 @@
 #   bin/setup-machine --dry-run  show what would happen; change nothing
 #
 # Steps:
-#   1. git pull every Git repo in $CODE_DIR (default ~/Code); dirty or
-#      diverged repos are reported and left alone
+#   1. git pull every Git repo in $CODE_DIR (default ~/Code) and ~/Cerbero
+#      (agent memory); dirty or diverged repos are reported and left alone
 #   2. enable `core.hooksPath .githooks` in repos that ship hooks, so every
 #      later `git pull` syncs configs automatically
 #   3. copy configs into place: dots-and-configs/bin/sync-config (never
@@ -63,6 +63,21 @@ for repo in "$CODE_DIR"/*/; do
     note "$name: pull failed: $(echo "$out" | tail -1)"
   fi
 done
+
+# Cerbero: shared agent memory, lives in ~ rather than ~/Code
+if [ -d "$HOME/Cerbero/.git" ]; then
+  if [ -n "$(git -C "$HOME/Cerbero" status --porcelain --untracked-files=no)" ]; then
+    note "Cerbero: uncommitted changes, not pulled"
+  elif $DRY; then
+    echo "  Cerbero: would pull"
+  elif out=$(git -C "$HOME/Cerbero" pull -q 2>&1); then
+    echo "  Cerbero: up to date"
+  else
+    note "Cerbero: pull failed: $(echo "$out" | tail -1)"
+  fi
+else
+  note "missing: Cerbero (git clone git@github.com:Memnoc/Cerbero.git ~/Cerbero)"
+fi
 
 echo "== 2. Enable sync hooks"
 for repo in "$CODE_DIR"/*/; do
